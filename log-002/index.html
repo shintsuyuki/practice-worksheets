@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>じゅんばん めいろ</title>
+  <link rel="stylesheet" href="../common.css?v=action-icons-1">
+  <link rel="icon" href="../logo.svg">
+  <style>
+    .maze { max-width: 720px; margin: auto; padding: 12px; }
+    .maze header { display: flex; align-items: center; gap: 12px; }
+    .maze h1 { margin: 0; }
+    .settings, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0; }
+    .settings select, .actions button { font: inherit; padding: 6px 10px; }
+    .rule { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+    .token { font-size: 1.3rem; padding: 2px 5px; border: 2px solid transparent; border-radius: 8px; }
+    .token[aria-current] { border-color: #267053; background: #e2f4e8; }
+    .board { position: relative; display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); grid-template-rows: repeat(var(--size), minmax(0, 1fr)); width: min(100%, 500px); aspect-ratio: 1; border: 2px solid #86694f; background: #fffdf7; touch-action: none; user-select: none; }
+    .maze .cell { box-shadow: none; padding: 0; min-width: 0; min-height: 0; border: 1px solid #e6dbc8; border-radius: 0; background: transparent; color: #513c2b; font-size: clamp(16px, 5vw, 30px); line-height: 1; }
+    .maze .cell.start, .maze .cell.goal { background: #e6f3dd; }
+    .maze .cell.on-path { background: #cee9e2; }
+    .maze .cell:active:not(:disabled) { transform: none; }
+    .cell:focus-visible { position: relative; outline: 3px solid #245a89; outline-offset: -3px; }
+    .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .trail polyline { fill: none; stroke: #236e64; stroke-width: .12; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }
+    #message { min-height: 1.5em; margin: 6px 0 0; }
+  </style>
+</head>
+<body class="lesson">
+  <main class="maze">
+    <header>
+      <a class="home-link" href="../index.html"><img src="../logo.svg" alt="おうちへ"></a>
+      <h1>じゅんばん めいろ</h1>
+    </header>
+    <p>ひだりうえから、えの じゅんばんに たて・よこに なぞって、おうちへ。</p>
+    <div class="settings">
+      <label>じゅんばん
+        <select id="level"><option value="4">4つ</option><option value="5" selected>5つ</option><option value="6">6つ</option></select>
+      </label>
+      <label>えがら
+        <select id="theme"><option value="animals">どうぶつ</option><option value="fruit">くだもの</option><option value="symbols">かたち</option></select>
+      </label>
+    </div>
+    <div class="rule"><span>くりかえし</span><span id="rule" class="rule"></span></div>
+    <div id="board" class="board" role="group" aria-label="めいろ"></div>
+    <div class="actions">
+      <button id="reset" type="button">はじめから</button>
+      <button id="next" type="button">べつの めいろ</button>
+    </div>
+    <p id="message" role="status"></p>
+    <audio id="sound" src="../correct.mp3" preload="auto"></audio>
+  </main>
+  <script src="maze.js"></script>
+</body>
+</html>
