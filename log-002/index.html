@@ -20,6 +20,9 @@
     .maze .cell.start, .maze .cell.goal { background: #e6f3dd; }
     .maze .cell.on-path { background: #cee9e2; }
     .maze .cell:active:not(:disabled) { transform: none; }
+    .animal-icon { display: block; pointer-events: none; }
+    .token .animal-icon { width: 28px; height: 28px; }
+    .cell .animal-icon { position: relative; z-index: 1; width: 80%; height: 80%; margin: auto; }
     .cell:focus-visible { position: relative; outline: 3px solid #245a89; outline-offset: -3px; }
     .trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .trail polyline { fill: none; stroke: #236e64; stroke-width: .12; stroke-linecap: round; stroke-linejoin: round; opacity: .65; }

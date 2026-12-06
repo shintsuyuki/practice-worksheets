@@ -17,7 +17,7 @@ const puzzles = {
 };
 
 const themes = {
-  animals: [["🐰", "うさぎ"], ["🐶", "いぬ"], ["🐘", "ぞう"], ["🐱", "ねこ"], ["🐼", "パンダ"], ["🐸", "かえる"]],
+  animals: [["rabbit", "うさぎ"], ["dog", "いぬ"], ["lion", "ライオン"], ["cat", "ねこ"], ["panda", "パンダ"], ["bear", "くま"]],
   fruit: [["🍎", "りんご"], ["🍌", "バナナ"], ["🍇", "ぶどう"], ["🍊", "みかん"], ["🍓", "いちご"], ["🍐", "なし"]],
   symbols: [["○", "まる"], ["△", "さんかく"], ["□", "しかく"], ["☆", "ほし"], ["◇", "ひしがた"], ["＋", "プラス"]],
 };
@@ -47,6 +47,23 @@ function renderPath() {
   }).join(" "));
 }
 
+function addIcon(element, icon, illustrated) {
+  if (!illustrated) {
+    element.textContent = icon;
+    return;
+  }
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "animal-icon");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS(svgNS, "use");
+  use.setAttribute("href", `animals.svg#${icon}`);
+  use.setAttribute("width", "100");
+  use.setAttribute("height", "100");
+  svg.append(use);
+  element.append(svg);
+}
+
 function loadPuzzle() {
   period = Number(level.value);
   const rows = puzzles[period][puzzleIndex];
@@ -58,7 +75,7 @@ function loadPuzzle() {
     const [icon, name] = symbol === "G" ? ["🏠", "おうち"] : icons[Number(symbol)];
     cell.type = "button";
     cell.className = "cell";
-    cell.textContent = icon;
+    addIcon(cell, icon, theme.value === "animals" && symbol !== "G");
     cell.setAttribute("aria-label", index === 0 ? `スタート、${name}` : name);
     cell.classList.toggle("start", index === 0);
     cell.classList.toggle("goal", symbol === "G");
@@ -78,7 +95,7 @@ function loadPuzzle() {
   tokens = icons.slice(0, period).map(([icon, name]) => {
     const token = document.createElement("span");
     token.className = "token";
-    token.textContent = icon;
+    addIcon(token, icon, theme.value === "animals");
     token.setAttribute("aria-label", name);
     return token;
   });
